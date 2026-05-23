@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nissan GT-R — Godzilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --black: #080808;
+  --dark: #111111;
+  --mid: #1e1e1e;
+  --red: #c8102e;
+  --red2: #ff1a35;
+  --silver: #b0b8c1;
+  --light: #e8eaed;
+  --muted: #6b7280;
+  --white: #f5f5f5;
+}
+
+html{scroll-behavior:smooth}
+
+body {
+  background: var(--black);
+  color: var(--light);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--red);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(200,16,46,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--white);
+  letter-spacing: 4px;
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--red); }
+
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  color: var(--silver);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--red2); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 60% 50%, rgba(200,16,46,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(200,16,46,0.06) 0%, transparent 50%);
+}
+
+/* GTR SVG silhouette */
+.hero-car {
+  position: absolute;
+  right: -40px;
+  bottom: 80px;
+  width: 75%;
+  max-width: 900px;
+  opacity: 0;
+  transform: translateX(60px);
+  animation: carSlide 1.2s cubic-bezier(0.22,1,0.36,1) 0.3s forwards;
+}
+
+@keyframes carSlide {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Red scan line animation */
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+  animation: scan 3s linear infinite;
+  opacity: 0.4;
+  pointer-events: none;
+}
+@keyframes scan {
+  from { top: 0; } to { top: 100%; }
+}
+
+/* Grid overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,16,46,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,16,46,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px 100px;
+  max-width: 580px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+.hero-badge::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: var(--red);
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 10vw, 140px);
+  line-height: 0.85;
+  color: var(--white);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero h1 span {
+  color: var(--red);
+  display: block;
+}
+
+.hero-sub {
+  font-size: 14px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 32px;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: #8a9099;
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.2s forwards;
+}
+.stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.stat-unit { color: var(--red); font-size: 20px; }
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* SECTION BASE */
+section { padding: 120px 60px; }
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-tag::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--red);
+  opacity: 0.5;
+}
+
+h2.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  letter-spacing: 2px;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 60px;
+}
+
+/* HISTORY */
+.history { background: var(--black); }
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 140px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--red) 10%, var(--red) 90%, transparent);
+  opacity: 0.3;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+}
+
+.tl-item::before {
+  content: '';
+  width: 10px; height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  position: absolute;
+  left: 135px;
+  top: 56px;
+  box-shadow: 0 0 12px var(--red);
+}
+
+.tl-year {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--red);
+  letter-spacing: 2px;
+  padding-top: 6px;
+  text-align: right;
+}
+
+.tl-body {}
+.tl-gen {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.tl-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.tl-desc {
+  font-size: 15px;
+  color: #6b7280;
+  font-weight: 300;
+  line-height: 1.75;
+  max-width: 600px;
+}
+.tl-highlight {
+  display: inline-flex;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.tl-pill {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--red);
+  border: 1px solid rgba(200,16,46,0.3);
+  padding: 4px 12px;
+  border-radius: 2px;
+}
+
+/* SPECS */
+.specs-section {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.specs-section::before {
+  content: 'R35';
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 320px;
+  color: rgba(255,255,255,0.018);
+  position: absolute;
+  right: -20px;
+  bottom: -40px;
+  letter-spacing: -10px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 48px;
+}
+
+.spec-card {
+  background: var(--dark);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.spec-card:hover { background: #181818; }
+.spec-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.spec-card:hover::after { transform: scaleX(1); }
+
+.spec-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  color: var(--white);
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.spec-num span { color: var(--red); font-size: 28px; }
+.spec-name {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.spec-note {
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 300;
+}
+
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.specs-table tr {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.2s;
+}
+.specs-table tr:hover { background: rgba(200,16,46,0.04); }
+.specs-table td {
+  padding: 16px 20px;
+  font-size: 14px;
+}
+.specs-table td:first-child {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  width: 200px;
+}
+.specs-table td:last-child {
+  color: var(--light);
+  font-weight: 400;
+}
+
+/* PHOTOS */
+.photos-section { background: var(--black); padding: 120px 60px; }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 4px;
+}
+
+.photo-item {
+  overflow: hidden;
+  position: relative;
+  background: var(--mid);
+  min-height: 300px;
+}
+
+.photo-item.tall { grid-row: span 2; }
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1), filter 0.4s;
+  filter: brightness(0.85) saturate(0.9);
+}
+.photo-item:hover img {
+  transform: scale(1.04);
+  filter: brightness(1) saturate(1.1);
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 24px;
+  background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 100%);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,245,245,0.6);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.photo-item:hover .photo-caption { transform: none; }
+
+/* Photo fallback – gradient placeholders for no-network */
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.15);
+}
+
+/* COLOURS */
+.colours-section { background: var(--dark); }
+
+.colour-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.colour-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.swatch {
+  cursor: pointer;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.swatch:hover { transform: translateY(-4px); }
+.swatch.active { border-color: var(--red); }
+
+.swatch-color {
+  height: 80px;
+  transition: filter 0.2s;
+}
+.swatch:hover .swatch-color { filter: brightness(1.1); }
+
+.swatch-name {
+  background: #181818;
+  padding: 8px 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+.swatch.active .swatch-name { color: var(--red); }
+
+.colour-display {
+  position: sticky;
+  top: 120px;
+}
+
+.car-preview {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: background 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.car-preview svg { width: 90%; height: auto; }
+
+.colour-name-display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.colour-code {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* FOOTER */
+footer {
+  background: #050505;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 60px 60px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: var(--white);
+}
+.footer-logo span { color: var(--red); }
+
+.footer-tagline {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+@media(max-width:900px){
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px; }
+  .hero-content { padding: 0 24px 80px; }
+  .hero-car { width: 100%; right: 0; opacity: 0.3; }
+  .specs-grid { grid-template-columns: 1fr 1fr; }
+  .timeline::before { left: 70px; }
+  .tl-item { grid-template-columns: 70px 1fr; gap: 0 24px; }
+  .tl-item::before { left: 65px; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-item.tall { grid-row: span 1; }
+  .colour-picker { grid-template-columns: 1fr; }
+  .colour-display { position: relative; top: 0; }
+  .colour-swatches { grid-template-columns: repeat(4, 1fr); }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">GT<span>-</span>R</a>
+  <ul class="nav-links">
+    <li><a href="#history">History</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#photos">Gallery</a></li>
+    <li><a href="#colours">Colours</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-overlay"></div>
+  <div class="scan-line"></div>
+  <div class="hero-bg"></div>
+
+  <!-- GTR Side Profile SVG -->
+  <svg class="hero-car" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <defs>
+      <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3a3a3a"/>
+        <stop offset="50%" stop-color="#d0d4d8"/>
+        <stop offset="100%" stop-color="#1a1a1a"/>
+      </linearGradient>
+      <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#6090b0" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#203040" stop-opacity="0.9"/>
+      </linearGradient>
+      <radialGradient id="wheelGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#444"/>
+        <stop offset="60%" stop-color="#1a1a1a"/>
+        <stop offset="100%" stop-color="#000"/>
+      </radialGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Shadow -->
+    <ellipse cx="450" cy="340" rx="360" ry="18" fill="rgba(0,0,0,0.5)"/>
+
+    <!-- Main body -->
+    <path d="M80 280 L80 240 Q85 195 120 185 L200 165 Q240 145 290 130 L370 115 Q420 108 460 110 L540 112 Q600 115 640 120 L720 138 Q760 150 790 168 L820 185 Q840 200 845 220 L848 280 Z" fill="url(#bodyGrad)" stroke="#555" stroke-width="1"/>
+
+    <!-- Roof / cabin -->
+    <path d="M290 130 L320 90 Q340 70 370 65 L500 62 Q530 63 555 72 L590 90 Q610 102 630 120 L640 120" fill="#2a2a2a" stroke="#444" stroke-width="0.8"/>
+
+    <!-- Windshield -->
+    <path d="M320 90 L340 68 Q358 55 380 53 L490 52 Q510 53 530 62 L555 72 L545 118 L310 125 Z" fill="url(#glassGrad)" stroke="#4a6878" stroke-width="0.8"/>
+
+    <!-- Rear window -->
+    <path d="M560 75 L595 92 L625 118 L590 120 Z" fill="url(#glassGrad)" stroke="#4a6878" stroke-width="0.8"/>
+
+    <!-- Side windows -->
+    <path d="M312 128 L322 96 L395 92 L392 128 Z" fill="url(#glassGrad)" opacity="0.8" stroke="#4a6878" stroke-width="0.5"/>
+    <path d="M396 128 L395 92 L520 90 L520 128 Z" fill="url(#glassGrad)" opacity="0.8" stroke="#4a6878" stroke-width="0.5"/>
+    <path d="M524 128 L520 90 L555 93 L550 128 Z" fill="url(#glassGrad)" opacity="0.8" stroke="#4a6878" stroke-width="0.5"/>
+
+    <!-- Door line -->
+    <path d="M285 220 Q450 208 620 215" stroke="#666" stroke-width="1" fill="none"/>
+
+    <!-- Front bumper detail -->
+    <path d="M80 260 L95 255 L105 275 L80 278 Z" fill="#111" stroke="#333" stroke-width="0.5"/>
+    <!-- Front grille -->
+    <rect x="82" y="240" width="22" height="18" rx="2" fill="#0a0a0a" stroke="#c8102e" stroke-width="1"/>
+    <line x1="82" y1="245" x2="104" y2="245" stroke="#333" stroke-width="0.5"/>
+    <line x1="82" y1="250" x2="104" y2="250" stroke="#333" stroke-width="0.5"/>
+    <line x1="82" y1="255" x2="104" y2="255" stroke="#333" stroke-width="0.5"/>
+
+    <!-- Headlight -->
+    <path d="M95 218 L135 212 L138 228 L95 232 Z" fill="#c8d8e8" stroke="#a0b0c0" stroke-width="0.8" opacity="0.9"/>
+    <!-- DRL -->
+    <path d="M96 218 L133 213" stroke="#e0f0ff" stroke-width="2.5" opacity="0.8" filter="url(#glow)"/>
+
+    <!-- Rear bumper / diffuser -->
+    <path d="M820 245 L848 248 L848 280 L820 280 Z" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+    <!-- Tail light -->
+    <path d="M808 210 L840 218 L840 240 L808 236 Z" fill="#c8102e" stroke="#900" stroke-width="0.5" opacity="0.9" filter="url(#glow)"/>
+    <path d="M808 210 L840 218" stroke="#ff4040" stroke-width="1.5" filter="url(#glow)"/>
+
+    <!-- Exhaust tips -->
+    <ellipse cx="812" cy="268" rx="8" ry="5" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
+    <ellipse cx="832" cy="268" rx="8" ry="5" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
+
+    <!-- Rear spoiler -->
+    <path d="M700 115 L820 130 L822 122 L700 108 Z" fill="#222" stroke="#555" stroke-width="0.8"/>
+    <path d="M700 108 L700 115" stroke="#444" stroke-width="1.5"/>
+    <path d="M780 122 L780 130" stroke="#444" stroke-width="1.5"/>
+
+    <!-- Side skirt -->
+    <path d="M130 278 L820 278 L820 288 Q818 295 810 296 L140 296 Q130 295 128 288 Z" fill="#111" stroke="#2a2a2a" stroke-width="0.5"/>
+
+    <!-- Air vents fender -->
+    <path d="M160 200 L180 197 L180 210 L160 213 Z" fill="#0a0a0a" stroke="#333" stroke-width="0.5"/>
+    <line x1="163" y1="200" x2="163" y2="213" stroke="#333" stroke-width="0.5"/>
+    <line x1="168" y1="199" x2="168" y2="213" stroke="#333" stroke-width="0.5"/>
+    <line x1="173" y1="198" x2="173" y2="212" stroke="#333" stroke-width="0.5"/>
+
+    <!-- FRONT WHEEL -->
+    <circle cx="210" cy="295" r="58" fill="#111" stroke="#333" stroke-width="1.5"/>
+    <circle cx="210" cy="295" r="48" fill="url(#wheelGrad)" stroke="#2a2a2a" stroke-width="1"/>
+    <circle cx="210" cy="295" r="34" fill="none" stroke="#3a3a3a" stroke-width="8"/>
+    <!-- Spokes front -->
+    <g stroke="#555" stroke-width="3" stroke-linecap="round">
+      <line x1="210" y1="261" x2="210" y2="278"/>
+      <line x1="210" y1="312" x2="210" y2="329"/>
+      <line x1="176" y1="295" x2="193" y2="295"/>
+      <line x1="227" y1="295" x2="244" y2="295"/>
+      <line x1="186" y1="271" x2="198" y2="283"/>
+      <line x1="222" y1="307" x2="234" y2="319"/>
+      <line x1="234" y1="271" x2="222" y2="283"/>
+      <line x1="198" y1="307" x2="186" y2="319"/>
+    </g>
+    <circle cx="210" cy="295" r="10" fill="#222" stroke="#c8102e" stroke-width="1.5"/>
+    <circle cx="210" cy="295" r="4" fill="#c8102e"/>
+
+    <!-- Brake caliper front -->
+    <path d="M178 278 L188 278 L188 312 L178 312 Z" fill="#c8102e" rx="2"/>
+    <!-- Brake rotor -->
+    <circle cx="210" cy="295" r="26" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="4 4"/>
+
+    <!-- Wheel arch front -->
+    <path d="M148 295 Q152 240 168 220 L260 220 Q275 240 272 295" fill="none" stroke="#555" stroke-width="1.5"/>
+
+    <!-- REAR WHEEL -->
+    <circle cx="680" cy="295" r="58" fill="#111" stroke="#333" stroke-width="1.5"/>
+    <circle cx="680" cy="295" r="48" fill="url(#wheelGrad)" stroke="#2a2a2a" stroke-width="1"/>
+    <circle cx="680" cy="295" r="34" fill="none" stroke="#3a3a3a" stroke-width="8"/>
+    <g stroke="#555" stroke-width="3" stroke-linecap="round">
+      <line x1="680" y1="261" x2="680" y2="278"/>
+      <line x1="680" y1="312" x2="680" y2="329"/>
+      <line x1="646" y1="295" x2="663" y2="295"/>
+      <line x1="697" y1="295" x2="714" y2="295"/>
+      <line x1="656" y1="271" x2="668" y2="283"/>
+      <line x1="692" y1="307" x2="704" y2="319"/>
+      <line x1="704" y1="271" x2="692" y2="283"/>
+      <line x1="668" y1="307" x2="656" y2="319"/>
+    </g>
+    <circle cx="680" cy="295" r="10" fill="#222" stroke="#c8102e" stroke-width="1.5"/>
+    <circle cx="680" cy="295" r="4" fill="#c8102e"/>
+    <path d="M648 278 L658 278 L658 312 L648 312 Z" fill="#c8102e" rx="2"/>
+    <circle cx="680" cy="295" r="26" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="4 4"/>
+    <path d="M618 295 Q622 240 638 220 L730 220 Q745 240 742 295" fill="none" stroke="#555" stroke-width="1.5"/>
+
+    <!-- GT-R badge -->
+    <text x="460" y="292" font-family="'Bebas Neue', sans-serif" font-size="22" fill="#c8102e" text-anchor="middle" letter-spacing="4" opacity="0.8">GT-R</text>
+
+    <!-- Reflection highlight on roof -->
+    <path d="M330 80 Q420 65 540 68" stroke="rgba(255,255,255,0.25)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- Body highlight -->
+    <path d="M120 200 Q350 185 650 192" stroke="rgba(255,255,255,0.15)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-badge">Nissan · 1969 – Present</p>
+    <h1>GT<span>-R</span></h1>
+    <p class="hero-sub">Godzilla Reborn</p>
+    <p class="hero-desc">Born from the racetrack. Refined over six decades. The GT-R isn't just a car — it's a declaration that Japanese engineering has no ceiling.</p>
+    <div class="hero-stats">
+      <div>
+        <p class="stat-val">565<span class="stat-unit">hp</span></p>
+        <p class="stat-label">R35 Nismo</p>
+      </div>
+      <div>
+        <p class="stat-val">2.7<span class="stat-unit">s</span></p>
+        <p class="stat-label">0–60 mph</p>
+      </div>
+      <div>
+        <p class="stat-val">196<span class="stat-unit">+</span></p>
+        <p class="stat-label">Top speed mph</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <p class="section-tag reveal">Legacy</p>
+  <h2 class="section-title reveal">Six Decades<br>of Godzilla</h2>
+
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <p class="tl-year">1969</p>
+      <div class="tl-body">
+        <p class="tl-gen">C10 Generation</p>
+        <h3 class="tl-name">Skyline GT-R is Born</h3>
+        <p class="tl-desc">The PGC10 Skyline GT-R debuted at the Tokyo Motor Show. Powered by the legendary S20 inline-six engine producing 160hp, it went on to win 52 consecutive races in Japanese touring car championships. The "hakosuka" (box-shape Skyline) became an icon overnight.</p>
+        <div class="tl-highlight">
+          <span class="tl-pill">160hp S20 I6</span>
+          <span class="tl-pill">52 race wins</span>
+          <span class="tl-pill">Hakosuka</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <p class="tl-year">1973</p>
+      <div class="tl-body">
+        <p class="tl-gen">C110 Generation</p>
+        <h3 class="tl-name">Kenmeri GT-R</h3>
+        <p class="tl-desc">Only 197 units were ever built. The oil crisis killed production almost immediately. The rarest GT-R ever made — the Kenmeri's scarcity made it legendary. Today, well-preserved examples fetch millions at auction.</p>
+        <div class="tl-highlight">
+          <span class="tl-pill">197 units only</span>
+          <span class="tl-pill">Rarest GT-R</span>
+          <span class="tl-pill">Oil crisis casualty</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <p class="tl-year">1989</p>
+      <div class="tl-body">
+        <p class="tl-gen">R32 Generation</p>
+        <h3 class="tl-name">Godzilla Awakens</h3>
+        <p class="tl-desc">After a 16-year hiatus, the GT-R returned — and the world took notice. The R32 introduced the RB26DETT twin-turbo engine and ATTESA-ETS AWD. It dominated the Australian Touring Car Championship so completely, they banned it. The nickname "Godzilla" was born here.</p>
+        <div class="tl-highlight">
+          <span class="tl-pill">RB26DETT Twin Turbo</span>
+          <span class="tl-pill">ATTESA AWD</span>
+          <span class="tl-pill">Banned in Australia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <p class="tl-year">1995</p>
+      <div class="tl-body">
+        <p class="tl-gen">R33 Generation</p>
+        <h3 class="tl-name">Nürburgring Conqueror</h3>
+        <p class="tl-desc">Larger, more refined, and faster. The R33 GT-R lapped the Nürburgring in 7:59 — becoming the first production car to break the 8-minute barrier. The motoring world was stunned. Engineers quietly noted the car had far more power than the "gentleman's agreement" limit of 276hp suggested.</p>
+        <div class="tl-highlight">
+          <span class="tl-pill">7:59 Nürburgring</span>
+          <span class="tl-pill">Sub-8min production car</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <p class="tl-year">1998</p>
+      <div class="tl-body">
+        <p class="tl-gen">R34 Generation</p>
+        <h3 class="tl-name">Cultural Icon</h3>
+        <p class="tl-desc">The R34 became more than a car — it became a cultural phenomenon. Feature films, video games, bedroom posters. With Multi-Function Display, active LSD, and a chassis that rewarded every driver from novice to pro, the R34 is still considered by many to be the perfect driver's car. Paul Walker's car in Fast & Furious sealed its pop-culture immortality.</p>
+        <div class="tl-highlight">
+          <span class="tl-pill">Fast & Furious icon</span>
+          <span class="tl-pill">Multi-Function Display</span>
+          <span class="tl-pill">Pop culture legend</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <p class="tl-year">2007</p>
+      <div class="tl-body">
+        <p class="tl-gen">R35 Generation</p>
+        <h3 class="tl-name">The Modern Monster</h3>
+        <p class="tl-desc">No longer a Skyline. The R35 GT-R launched as its own nameplate — a 480hp supercar killer starting at roughly half the price of its rivals. It humiliated Ferraris and Porsches in magazine drag tests. Over 15+ years of continuous improvement, it would grow to 600hp+ in Nismo trim. The R35 proved definitively that Japan builds the world's greatest performance cars.</p>
+        <div class="tl-highlight">
+          <span class="tl-pill">VR38DETT 3.8L TT</span>
+          <span class="tl-pill">ATTESA E-TS Pro AWD</span>
+          <span class="tl-pill">600hp+ Nismo</span>
+          <span class="tl-pill">Supercar killer</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="specs-section" id="specs">
+  <p class="section-tag reveal">R35 · 2024</p>
+  <h2 class="section-title reveal">Full Specifications</h2>
+
+  <div class="specs-grid reveal">
+    <div class="spec-card">
+      <p class="spec-name">Power output</p>
+      <p class="spec-num">565<span>hp</span></p>
+      <p class="spec-note">Nismo edition · 600hp in T-spec</p>
+    </div>
+    <div class="spec-card">
+      <p class="spec-name">0–60 mph</p>
+      <p class="spec-num">2.7<span>s</span></p>
+      <p class="spec-note">Manufacturer claim</p>
+    </div>
+    <div class="spec-card">
+      <p class="spec-name">Top Speed</p>
+      <p class="spec-num">196<span>mph</span></p>
+      <p class="spec-note">315 km/h electronically limited</p>
+    </div>
+    <div class="spec-card">
+      <p class="spec-name">Torque</p>
+      <p class="spec-num">467<span>lb-ft</span></p>
+      <p class="spec-note">633 Nm · available from 3200 rpm</p>
+    </div>
+    <div class="spec-card">
+      <p class="spec-name">Engine</p>
+      <p class="spec-num" style="font-size:36px;">VR38<span style="font-size:20px;">DETT</span></p>
+      <p class="spec-note">3.8L Twin-Turbo V6 · Handbuilt</p>
+    </div>
+    <div class="spec-card">
+      <p class="spec-name">Curb Weight</p>
+      <p class="spec-num">3,858<span>lb</span></p>
+      <p class="spec-note">1,750 kg · AWD platform</p>
+    </div>
+  </div>
+
+  <table class="specs-table reveal">
+    <tr><td>Drivetrain</td><td>ATTESA E-TS Pro All-Wheel Drive</td></tr>
+    <tr><td>Transmission</td><td>6-speed Dual-Clutch (GR6) · Rear-mounted transaxle</td></tr>
+    <tr><td>Engine layout</td><td>Front-mid longitudinal V6, 60° angle</td></tr>
+    <tr><td>Displacement</td><td>3,799 cc (3.8 litres)</td></tr>
+    <tr><td>Compression ratio</td><td>9.0:1</td></tr>
+    <tr><td>Turbochargers</td><td>Twin IHI ball-bearing turbos</td></tr>
+    <tr><td>Suspension (front)</td><td>Independent multi-link with aluminium arms</td></tr>
+    <tr><td>Suspension (rear)</td><td>Independent multi-link</td></tr>
+    <tr><td>Brakes (front)</td><td>380mm Brembo 6-piston monobloc</td></tr>
+    <tr><td>Brakes (rear)</td><td>380mm Brembo 4-piston monobloc</td></tr>
+    <tr><td>Tyres</td><td>255/40 ZR20 front · 285/35 ZR20 rear (Dunlop SP Sport Maxx)</td></tr>
+    <tr><td>Wheelbase</td><td>2,780 mm (109.4 in)</td></tr>
+    <tr><td>Length × Width × Height</td><td>4,710 × 1,895 × 1,370 mm</td></tr>
+    <tr><td>Fuel economy</td><td>16 city / 22 highway mpg (US)</td></tr>
+    <tr><td>Fuel tank</td><td>74 litres (19.5 US gal)</td></tr>
+    <tr><td>Nürburgring lap (R35 2013)</td><td>7:18.63</td></tr>
+  </table>
+</section>
+
+<!-- PHOTOS -->
+<section class="photos-section" id="photos">
+  <p class="section-tag reveal">Gallery</p>
+  <h2 class="section-title reveal">The Machine<br>Up Close</h2>
+
+  <div class="photo-grid reveal">
+    <!-- Using Unsplash for high quality GTR photos -->
+    <div class="photo-item tall">
+      <img src="https://images.unsplash.com/photo-1629134705249-46e0e3e86a45?w=800&q=80" alt="Nissan GT-R front view" onerror="this.parentNode.innerHTML='<div class=\'photo-placeholder\' style=\'background:linear-gradient(135deg,#1a1a1a,#2a1010);min-height:610px;\'>GT-R · FRONT</div>'"/>
+      <div class="photo-caption">Front fascia · Aggressive aero</div>
+    </div>
+    <div class="photo-item">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=80" alt="GT-R interior" onerror="this.parentNode.innerHTML='<div class=\'photo-placeholder\' style=\'background:linear-gradient(135deg,#0a0a1a,#1a1020);min-height:300px;\'>GT-R · INTERIOR</div>'"/>
+      <div class="photo-caption">Driver-focused cockpit</div>
+    </div>
+    <div class="photo-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="GT-R rear" onerror="this.parentNode.innerHTML='<div class=\'photo-placeholder\' style=\'background:linear-gradient(135deg,#1a0a0a,#2a1010);min-height:300px;\'>GT-R · REAR</div>'"/>
+      <div class="photo-caption">Iconic quad exhaust</div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOURS -->
+<section class="colours-section" id="colours">
+  <p class="section-tag reveal">Palette</p>
+  <h2 class="section-title reveal">Choose Your<br>GT-R</h2>
+
+  <div class="colour-picker reveal">
+    <div>
+      <div class="colour-swatches" id="swatches">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+    <div class="colour-display">
+      <div class="car-preview" id="carPreview">
+        <!-- Mini GTR SVG recolored -->
+        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <defs>
+            <linearGradient id="previewGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--preview-light, #d0d4d8)" id="gradTop"/>
+              <stop offset="100%" stop-color="var(--preview-dark, #888)" id="gradBot"/>
+            </linearGradient>
+            <linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5090b0" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#203040" stop-opacity="0.9"/>
+            </linearGradient>
+            <radialGradient id="pw" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#333"/>
+              <stop offset="100%" stop-color="#000"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="250" cy="183" rx="200" ry="10" fill="rgba(0,0,0,0.4)"/>
+          <path d="M45 148 L45 126 Q48 102 65 96 L110 87 L160 70 L205 60 L290 58 L350 63 L400 74 L440 92 L462 108 L468 130 L468 148 Z" fill="url(#previewGrad)" id="carBody" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+          <path d="M158 70 L175 46 Q190 32 210 30 L315 29 Q340 31 360 46 L380 63" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+          <path d="M175 46 L188 31 Q200 22 218 21 L340 20 Q360 22 375 36 L390 60 L365 65 L170 68 Z" fill="url(#pg2)"/>
+          <path d="M65 155 L468 155 L468 162 Q466 167 460 168 L75 168 Q65 167 63 162 Z" fill="#0d0d0d" stroke="#222" stroke-width="0.5"/>
+          <path d="M45 128 L58 126 L60 145 L45 147 Z" fill="#0a0a0a"/>
+          <rect x="46" y="120" width="14" height="10" rx="1" fill="#050505" stroke="#c8102e" stroke-width="0.8"/>
+          <path d="M54 110 L75 107 L76 118 L54 120 Z" fill="#b0c8d8" opacity="0.85"/>
+          <path d="M450 115 L468 120 L468 140 L450 136 Z" fill="#c8102e" opacity="0.85" filter="url(#glow)"/>
+          <ellipse cx="455" cy="152" rx="4" ry="2.5" fill="#0d0d0d" stroke="#222"/>
+          <ellipse cx="465" cy="152" rx="4" ry="2.5" fill="#0d0d0d" stroke="#222"/>
+          <!-- Front wheel -->
+          <circle cx="120" cy="158" r="32" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="1"/>
+          <circle cx="120" cy="158" r="25" fill="url(#pw)"/>
+          <circle cx="120" cy="158" r="18" fill="none" stroke="#2a2a2a" stroke-width="5"/>
+          <g stroke="#444" stroke-width="2" stroke-linecap="round">
+            <line x1="120" y1="140" x2="120" y2="150"/><line x1="120" y1="166" x2="120" y2="176"/>
+            <line x1="102" y1="158" x2="112" y2="158"/><line x1="128" y1="158" x2="138" y2="158"/>
+            <line x1="107" y1="145" x2="114" y2="152"/><line x1="126" y1="164" x2="133" y2="171"/>
+            <line x1="133" y1="145" x2="126" y2="152"/><line x1="114" y1="164" x2="107" y2="171"/>
+          </g>
+          <circle cx="120" cy="158" r="5" fill="#111" stroke="#c8102e" stroke-width="1"/>
+          <circle cx="120" cy="158" r="2" fill="#c8102e"/>
+          <!-- Rear wheel -->
+          <circle cx="375" cy="158" r="32" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="1"/>
+          <circle cx="375" cy="158" r="25" fill="url(#pw)"/>
+          <circle cx="375" cy="158" r="18" fill="none" stroke="#2a2a2a" stroke-width="5"/>
+          <g stroke="#444" stroke-width="2" stroke-linecap="round">
+            <line x1="375" y1="140" x2="375" y2="150"/><line x1="375" y1="166" x2="375" y2="176"/>
+            <line x1="357" y1="158" x2="367" y2="158"/><line x1="383" y1="158" x2="393" y2="158"/>
+            <line x1="362" y1="145" x2="369" y2="152"/><line x1="381" y1="164" x2="388" y2="171"/>
+            <line x1="388" y1="145" x2="381" y2="152"/><line x1="369" y1="164" x2="362" y2="171"/>
+          </g>
+          <circle cx="375" cy="158" r="5" fill="#111" stroke="#c8102e" stroke-width="1"/>
+          <circle cx="375" cy="158" r="2" fill="#c8102e"/>
+          <path d="M385 75 L460 83 L461 78 L385 70 Z" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <p class="colour-name-display" id="colourName">Ultimate Metallic Silver</p>
+      <p class="colour-code" id="colourCode">KAD · #B8BEC6</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GT<span>-R</span></div>
+  <p class="footer-tagline">Built to dominate · Born from racing</p>
+  <p style="font-size:12px;color:#333;letter-spacing:1px;">Nissan Motor Co. · 1969–2024</p>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => obs.observe(el));
+
+// Colour picker
+const colours = [
+  { name: 'Ultimate Metallic Silver', code: 'KAD', hex: '#B8BEC6', light: '#d8dce2', dark: '#888e96', bg: '#1a1c1e' },
+  { name: 'Midnight Opal', code: 'G41', hex: '#1a1a1a', light: '#3a3a3a', dark: '#0a0a0a', bg: '#0d0d0d' },
+  { name: 'Vibrant Red', code: 'A52', hex: '#c8102e', light: '#e83050', dark: '#8a0018', bg: '#1a0008' },
+  { name: 'Pearl White', code: 'QAB', hex: '#f0f0f0', light: '#ffffff', dark: '#cccccc', bg: '#1a1a1a' },
+  { name: 'Bayside Blue', code: 'BU2', hex: '#1040a0', light: '#2060c8', dark: '#082868', bg: '#08101a' },
+  { name: 'Gun Metallic', code: 'K23', hex: '#5a6068', light: '#7a8088', dark: '#3a4048', bg: '#111418' },
+  { name: 'Nismo Red & Black', code: 'N1', hex: '#c8102e', light: '#e02040', dark: '#600010', bg: '#100008', split: '#1a1a1a' },
+  { name: 'Titanium Grey', code: 'K52', hex: '#888070', light: '#a8a090', dark: '#585048', bg: '#101010' },
+];
+
+const swatchContainer = document.getElementById('swatches');
+const colourName = document.getElementById('colourName');
+const colourCode = document.getElementById('colourCode');
+const carPreview = document.getElementById('carPreview');
+const carBody = document.getElementById('carBody');
+
+colours.forEach((c, i) => {
+  const el = document.createElement('div');
+  el.className = 'swatch' + (i === 0 ? ' active' : '');
+  el.innerHTML = `<div class="swatch-color" style="background:${c.hex};"></div><div class="swatch-name">${c.name.split(' ')[0]}</div>`;
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    colourName.textContent = c.name;
+    colourCode.textContent = c.code + ' · ' + c.hex.toUpperCase();
+    carPreview.style.background = c.bg;
+    // update gradient
+    document.getElementById('gradTop').setAttribute('stop-color', c.light);
+    document.getElementById('gradBot').setAttribute('stop-color', c.dark);
+  });
+  swatchContainer.appendChild(el);
+});
+
+// Init preview
+carPreview.style.background = colours[0].bg;
+</script>
+</body>
+</html>
